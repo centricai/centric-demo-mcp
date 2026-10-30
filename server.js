@@ -9,7 +9,7 @@ async function main() {
   const server = buildServer();
   const transport = new StdioServerTransport();
   await server.connect(transport);
-  console.error("centric-demo MCP running (stdio). Fictional cast, RM-tier, no score.");
+  console.error("centric-demo connector running (stdio). Fictional cast, what Marcus Johnson sees, no score.");
 }
 
 main().catch((err) => {

@@ -1,7 +1,7 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
   "name": "io.github.centricai/centric-demo",
-  "description": "Try Centric relationship intelligence: Brief Me, Relational IP radar, Draft As. Demo data.",
+  "description": "Try Centric relationship intelligence: Brief Me, Relational IP™ radar, Draft As. Demo data.",
   "version": "1.0.0",
   "remotes": [
     {

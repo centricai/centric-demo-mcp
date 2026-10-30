@@ -6,17 +6,18 @@
  * to hijack — which suits a public, read-only demo. All tool logic lives in
  * tools.js (shared with the stdio entry point).
  *
- * GET /healthz is a plain liveness probe for Cloud Run.
+ * GET /health is a plain liveness check (Cloud Run keeps paths ending in "z" for itself).
  */
 const express = require("express");
 const { StreamableHTTPServerTransport } = require("@modelcontextprotocol/sdk/server/streamableHttp.js");
 const { buildServer } = require("./tools.js");
 
 const app = express();
+app.disable("x-powered-by");
 app.use(express.json({ limit: "1mb" }));
 
 // Liveness probe.
-app.get("/healthz", (_req, res) => {
+app.get("/health", (_req, res) => {
   res.status(200).json({ status: "ok", service: "centric-demo-mcp" });
 });
 
@@ -24,7 +25,7 @@ app.get("/healthz", (_req, res) => {
 app.get("/", (_req, res) => {
   res.status(200).json({
     service: "centric-demo-mcp",
-    description: "Public demo MCP for Centric. Fictional data, RM-tier, no score.",
+    description: "Public demo connector for Centric. Fictional data, what Marcus Johnson sees, no score.",
     endpoint: "/mcp",
   });
 });
@@ -43,7 +44,7 @@ app.post("/mcp", async (req, res) => {
     await server.connect(transport);
     await transport.handleRequest(req, res, req.body);
   } catch (err) {
-    console.error("MCP request error:", err);
+    console.error("MCP request error:", (err && err.name) || "unknown");
     if (!res.headersSent) {
       res.status(500).json({
         jsonrpc: "2.0",
@@ -64,6 +65,12 @@ const methodNotAllowed = (_req, res) => {
 };
 app.get("/mcp", methodNotAllowed);
 app.delete("/mcp", methodNotAllowed);
+
+// A request too large or not JSON gets a plain answer, never a stack trace.
+app.use((err, _req, res, _next) => {
+  const status = err.type === "entity.too.large" ? 413 : 400;
+  res.status(status).json({ jsonrpc: "2.0", error: { code: -32700, message: status === 413 ? "Request too large." : "Request is not valid JSON." }, id: null });
+});
 
 const PORT = process.env.PORT || 8080;
 app.listen(PORT, () => {

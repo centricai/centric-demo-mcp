@@ -44,8 +44,8 @@ function notFound(contact) {
   };
 }
 
-// RM-facing profile. No score, no divergence, no manager fields.
-function rmProfile(c) {
+// The profile Marcus sees. No score, no divergence, no manager fields.
+function contactProfile(c) {
   return {
     id: c.id,
     name: c.name,
@@ -95,7 +95,7 @@ function buildServer() {
 
   server.tool(
     "list_demo_contacts",
-    "List the demo book of business — the fictional contacts Centric is tracking for demo RM Marcus Johnson. Returns name, title, company, R/Y/G health, and days since last touch. Start here.",
+    "List the fictional contacts Marcus Johnson is tracking in this demo. Returns name, title, company, health as red, yellow or green, and days since last contact. Start here.",
     {},
     async () => {
       const rows = CONTACTS.map((c) => ({
@@ -113,12 +113,12 @@ function buildServer() {
 
   server.tool(
     "get_contact_profile",
-    "Get the full RM-facing profile for one demo contact: the five Relational IP dimensions as Red/Yellow/Green, a Brief Me summary, cadence note, and current context. No numeric score — RMs see status, not the number.",
+    "Get the full profile Marcus sees for one demo contact: the five Relational IP™ dimensions as red, yellow or green, a Brief Me summary, cadence note, and current context. No numeric score: Marcus sees status, not the number.",
     { contact: z.string().describe("Contact id or name, e.g. 'Isabella Chen'") },
     async ({ contact }) => {
       const c = findContact(contact);
       if (!c) return notFound(contact);
-      return { content: [{ type: "text", text: JSON.stringify(rmProfile(c), null, 2) }] };
+      return { content: [{ type: "text", text: JSON.stringify(contactProfile(c), null, 2) }] };
     }
   );
 
@@ -168,7 +168,7 @@ function buildServer() {
 
   server.tool(
     "get_radar",
-    "Get the Relational IP radar shape for a demo contact: five axes, each a Red/Yellow/Green status plus a normalized 0–1 position for rendering the widget. Intentionally returns no numeric score.",
+    "Get the Relational IP™ radar shape for a demo contact: five axes, each a red, yellow or green status plus a normalized 0–1 position for rendering the widget. Intentionally returns no numeric score.",
     { contact: z.string().describe("Contact id or name, e.g. 'Isabella Chen'") },
     async ({ contact }) => {
       const c = findContact(contact);

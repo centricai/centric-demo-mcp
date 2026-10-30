@@ -4,20 +4,20 @@ Try Centric's relationship intelligence from any MCP-compatible AI assistant —
 
 Building your own product? Use the ARVX connector instead: https://mcp.arvx.ai/mcp (docs at https://developer.arvx.ai).
 
-Centric is a relationship intelligence platform for people-facing professionals — relationship managers, client leads, and the teams who support them. It reads the state of a relationship and tells you what matters before your next interaction.
+Centric is a relationship intelligence platform for people-facing professionals and the teams who support them. It reads the state of a relationship and tells you what matters before your next interaction.
 
 ## What you can try
 
 Connect the server and ask your assistant to:
 
 - **List the sample contacts** — a demo book of business to explore.
-- **Get a contact's relationship health** — five dimensions (Clarity, Cadence, Responsiveness, Bench Strength, Meaningful Moments), each shown as Red / Yellow / Green.
+- **Get a contact's relationship health** — five dimensions (Clarity, Cadence, Responsiveness, Bench Strength, Meaningful Moments), each shown as red, yellow or green.
 - **Brief me on a contact** — a synthesized read before you reach out: what to open with, what to be aware of.
 - **Draft outreach** — email, text, LinkedIn, or talking points, grounded in the contact's context.
 - **See the relationship radar** — the five dimensions at a glance.
 - **Run a temperature check** — the quick "how did that interaction feel?" loop.
 
-Everything here runs on fictional data. The hero contact is Isabella Chen (SVP Partnerships, Meridian Group); the demo relationship manager is Marcus Johnson.
+Everything here runs on fictional data. The hero contact is Isabella Chen (SVP Partnerships, Meridian Group); the contacts belong to Marcus Johnson.
 
 ## Connect
 

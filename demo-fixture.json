@@ -1,7 +1,7 @@
 {
   "_meta": {
-    "note": "PUBLIC DEMO FIXTURE. Fictional data only. RM-tier surface. No numeric RIPI score exists in this file by design. No divergence/manager/coaching data. Cast matches the marketing mockups so a prospect who sees a screenshot and connects the MCP lands on the same people.",
-    "demoRm": "Marcus Johnson",
+    "note": "PUBLIC DEMO FIXTURE. Fictional data only. Shows what Marcus Johnson sees. No numeric Relational IP™ score exists in this file by design. No divergence/manager/coaching data. Cast matches the marketing mockups so a prospect who sees a screenshot and connects the MCP lands on the same people.",
+    "demoUser": "Marcus Johnson",
     "demoOrg": "Demo Agency"
   },
 
