@@ -66,6 +66,12 @@ const methodNotAllowed = (_req, res) => {
 app.get("/mcp", methodNotAllowed);
 app.delete("/mcp", methodNotAllowed);
 
+// OPTIONS on /mcp keeps answering with the methods it always listed.
+app.options("/mcp", (_req, res) => res.set("Allow", "POST,GET,HEAD,DELETE").status(200).send("POST,GET,HEAD,DELETE"));
+
+// Any other address: a plain answer that doesn't name the web framework (2026-12-21).
+app.use((_req, res) => res.status(404).json({ error: "Not found" }));
+
 // A request too large or not JSON gets a plain answer, never a stack trace.
 app.use((err, _req, res, _next) => {
   const status = err.type === "entity.too.large" ? 413 : 400;
